@@ -4,13 +4,17 @@ internal class Program
 {
     static void Main(string[] args)
     {
-        five_eleven();
+        var assignments = (Action[])[five_one, five_two, five_three, five_four, five_five, five_six, five_seven, five_eight, five_nine, five_ten, five_eleven, five_twelve];
+
+        Console.WriteLine("välj uppgift 5.{nr}");
+        Console.Write("ange nr: ");
     }
 
     static void five_one()
     {
         string[] meningar = ["hej på dig", "hallå kompis", "lite testmeningar här!"];
-        foreach (var mening in meningar) {
+        foreach (var mening in meningar)
+        {
             Console.WriteLine(mening);
         }
     }
@@ -50,7 +54,13 @@ internal class Program
 
     static void five_three()
     {
-        string[] questions = ["vad är 1+1?", "vad är sveriges huvudstad?", "vilken är första bokstaven i Nicklas?", "hur många myror är fler än fyra elefanter?"];
+        string[] questions =
+        [
+            "vad är 1+1?",
+            "vad är sveriges huvudstad?",
+            "vilken är första bokstaven i Nicklas?",
+            "hur många myror är fler än fyra elefanter?",
+        ];
         string[] answers = ["2", "stockholm", "n", "5"];
 
         Console.Write("Vilken fråga vill du försöka svara på? (1-4) ");
@@ -103,11 +113,12 @@ internal class Program
                 }
 
                 // prefer shorter names if otherwise equal. Ann should always come before Anna
-                if (nameLength < firstLength) firstAlphabeticName = name;
+                if (nameLength < firstLength)
+                    firstAlphabeticName = name;
 
-            outer:;
+                outer:
+                ;
             }
-
 
             Console.WriteLine(firstAlphabeticName);
         }
@@ -121,7 +132,19 @@ internal class Program
 
     static void five_five()
     {
-        string[] outputs = ["möjligtvis", "garanterat", "aldrid", "troligtvis", "absolut", "nog inte", "tror det", "osäkert", "helt säkert", "omöjligt"];
+        string[] outputs =
+        [
+            "möjligtvis",
+            "garanterat",
+            "aldrid",
+            "troligtvis",
+            "absolut",
+            "nog inte",
+            "tror det",
+            "osäkert",
+            "helt säkert",
+            "omöjligt",
+        ];
 
         var rand = new Random();
 
@@ -182,7 +205,8 @@ internal class Program
         for (int i = 0; i < 1_000; i++)
         {
             Console.Write("Vill du ange ett till namn? (ja/nej) ");
-            if (Console.ReadLine() == "nej") break;
+            if (Console.ReadLine() == "nej")
+                break;
             Console.Write("skriv namnet: ");
             names.Add(Console.ReadLine()!);
         }
@@ -207,7 +231,12 @@ internal class Program
 
     static void five_eleven()
     {
-        int?[][] testCases = [ [1, 4, 7, 10, 2], [12345, 45561, 15451, 64132423, 4524], [61, 51414, -1321, 312345, 61123, -56223, 5601] ];
+        int?[][] testCases =
+        [
+            [1, 4, 7, 10, 2],
+            [12345, 45561, 15451, 64132423, 4524],
+            [61, 51414, -1321, 312345, 61123, -56223, 5601],
+        ];
 
         // istället för att sortera och sedan ta den i mitten så ersätter jag
         // det högsta och det lägsta talet i varje iteration med null fram till
@@ -222,7 +251,8 @@ internal class Program
                 for (int i = 0; i < input.Length; i++)
                 {
                     int? num = input[i];
-                    if (num == null) continue;
+                    if (num == null)
+                        continue;
 
                     if (num < min.Num)
                     {
@@ -248,6 +278,43 @@ internal class Program
 
     static void five_twelve()
     {
-        
+        int die_count = 5;
+        int die_sides = 6;
+
+        var rand = new Random();
+        (int Number, bool Locked)[] dice = new (int, bool)[die_count];
+
+        while (true)
+        {
+            for (int i = 0; i < dice.Length; i++)
+            {
+                if (!dice[i].Locked)
+                {
+                    dice[i].Number = rand.Next(1, die_sides + 1);
+                }
+            }
+
+            for (int i = 0; i < dice.Length; i++)
+            {
+                Console.WriteLine($"tärning nr. {i + 1}: {dice[i].Number} {(dice[i].Locked ? "(låst)" : "")}");
+            }
+
+
+            if (dice.All(x => x.Locked))
+               break;
+
+            Console.WriteLine("Vilka tärningar vill du låsa in? Ange en serie nummer med mellanslag mellan");
+
+            var locks = Console
+                .ReadLine()!
+                .Split(' ')
+                .SelectMany<string, int>(x => int.TryParse(x, out int res) ? [res] : [])
+                .Where(x => x > 0 && x <= die_count);
+
+            foreach (int lockNumber in locks)
+            {
+                dice[lockNumber - 1].Locked = true;
+            }
+        }
     }
 }
