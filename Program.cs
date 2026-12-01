@@ -8,14 +8,20 @@ internal class Program
 
         Console.WriteLine("välj uppgift 5.{nr}");
         Console.Write("ange nr: ");
+
+        // not catching errors here :p
+        int num = int.Parse(Console.ReadLine()!);
+        assignments[num - 1]();
     }
 
     static void five_one()
     {
         string[] meningar = ["hej på dig", "hallå kompis", "lite testmeningar här!"];
-        foreach (var mening in meningar)
+        for (int i = 0; i < meningar.Length; i++)
         {
-            Console.WriteLine(mening);
+            if (i != 0)
+               Console.WriteLine();
+            Console.WriteLine(meningar[i]);
         }
     }
 
@@ -93,6 +99,7 @@ internal class Program
 
     static void five_four()
     {
+        // (its lowkey a mess)
         {
             string[] names = ["Christopher", "Abrahama", "Abraham", "Juliet", "Björn", "Petter"];
 
@@ -108,7 +115,7 @@ internal class Program
                 {
                     if (name[x] > firstAlphabeticName[x])
                     {
-                        goto outer; // to break the outer loop, no loop labels until C#13 :(
+                        goto outer; // to continue the outer loop, no loop labels until C#15 :(
                     }
                 }
 
@@ -124,10 +131,10 @@ internal class Program
         }
 
         // another more concise version that doesnt use a for-loop
-        {
-            string[] names = ["Christopher", "Abraham", "Abrahama", "Juliet", "Björn", "Petter"];
-            Console.WriteLine(names.Order().First());
-        }
+        // {
+        //     string[] names = ["Christopher", "Abraham", "Abrahama", "Juliet", "Björn", "Petter"];
+        //     Console.WriteLine(names.Order().First());
+        // }
     }
 
     static void five_five()
@@ -161,7 +168,7 @@ internal class Program
 
     static void five_six()
     {
-        // orkar inte hantela felaktig input. struntar i det :)
+        // orkar inte hantera felaktig input. struntar i det :)
 
         long result = Console.ReadLine()!.Split('*').Select(long.Parse).Aggregate((a, b) => a * b);
         Console.WriteLine(result);
